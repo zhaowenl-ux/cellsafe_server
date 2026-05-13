@@ -1,0 +1,28 @@
+{
+    "name": "zluo/server",
+    "description": "CellSafe",
+    "require": {
+        "simplesamlphp/saml2": "^4.19",
+        "simplesamlphp/simplesamlphp": "^2.3",
+        "php-mcp/server": "^3.3",
+        "react/event-loop": "^1.6",
+        "neuron-core/neuron-ai": "^2.12"
+    },
+    "autoload": {
+        "psr-4": {
+            "Zluo\\Server\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "Zhaowen Luo",
+            "email": "zhaowenl@hotmail.com"
+        }
+    ],
+    "config": {
+        "allow-plugins": {
+            "simplesamlphp/composer-module-installer": true,
+            "simplesamlphp/composer-xmlprovider-installer": true
+        }
+    }
+}

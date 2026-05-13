@@ -1,0 +1,4 @@
+/vendor/
+/backup/
+/cellsafe_prod/
+.env

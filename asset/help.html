@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cell Line Database & Inventory Management System - User Help Documentation</title>
+    <style>
+        body { font-family: Arial, sans-serif; line-height: 1.6; margin: 20px; max-width: 800px; margin: 0 auto; }
+        h1, h2, h3 { color: #333; }
+        table { border-collapse: collapse; width: 100%; margin-bottom: 20px; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: #f2f2f2; }
+        ul, ol { margin-bottom: 10px; }
+        code { background-color: #f4f4f4; padding: 2px 4px; border-radius: 4px; }
+        pre { background-color: #f4f4f4; padding: 10px; border-radius: 4px; overflow-x: auto; }
+        .highlight { background-color: #ffffcc; }
+    </style>
+</head>
+<body>
+
+<h1>Cell Line Database & Inventory Management System</h1>
+<h2>User Help Documentation – Updated</h2>
+<p>(Version January 2026)</p>
+
+<h2>Table of Contents (Updated Sections Highlighted)</h2>
+<ol>
+    <li><a href="#introduction">Introduction</a></li>
+    <li><a href="#quick-start">Quick Start – First Steps</a></li>
+    <li><a href="#accounts">Accounts & Permissions</a></li>
+    <li><a href="#modules">Main Modules Overview</a></li>
+    <li><a href="#registration">Cell Line/Accession and Batch Registration</a></li>
+    <li><a href="#accession">LN2 Tank Management</a></li>
+    <li><a href="#inventory">Manage Boxes and Vials</a></li>
+    <li><a href="#search">Search System</a></li>
+    <li><a href="#reporting">Reporting & Analytics</a> ← <strong>NEW</strong></li>
+    <li><a href="#ordering">Ordering</a></li>
+    <li><a href="#quick-reference">Common Operations Quick Reference</a></li>
+    <li><a href="#faq">Frequently Asked Questions (FAQ)</a></li>
+    <li><a href="#tips">Tips & Best Practices</a></li>
+</ol>
+
+<hr>
+
+<h2 id="introduction">1. Introduction</h2>
+<p>This web-based <strong>Cell and Biosample Management System</strong> is designed to help research institutions, core facilities, and laboratories to:</p>
+<ul>
+    <li>Centrally register and document cell lines</li>
+    <li>Manage provenances and enforce legal requirements of usage of cell Lines</li>
+    <li>Track different accessions/lots/batches of the same cell line</li>
+    <li>Manage physical inventory in liquid nitrogen (LN2) tanks</li>
+    <li>Control sample location (tank → rack → box → position)</li>
+    <li>Enable internal ordering/reservation of frozen vials</li>
+    
+</ul>
+<p>Current main entities in the system:</p>
+<pre>Cell Line ───┬─── Accession / Lot ───── Batch / Vial Preparation
+             │
+             └─── Aliquots / Vials  ↔  Physical Location (Tank→Rack→Box→Position)
+                                           ↓
+                                     Ordering / Reservation</pre>
+
+<h2 id="quick-start">2. Quick Start – First Steps</h2>
+<ol>
+    <li><strong>Login</strong><br>
+        System use SSO for Authentication (your institutional credentials)<br>
+        If you do not have an account yet, contact your system administrator
+    </li>
+    <li><strong>First thing most users want to do</strong><br>
+        <ul>
+            <li>Search for existing cell line batch which is the default landing page </li>
+            <li>Click Hamburger icon on top left corner will open the main menu</li>
+            <li>Enter a search term in keyword field to find cell lines or build query with more searching fields.  Click the + sign to bring more searching fields.</li>
+            <li>Once find the cell line, you can click Kebab menu (three dots) to view details or perform actions, such as ordering.</li>
+        </ul>
+    </li>
+    <li><strong>I want to register a new cell line batch</strong><br>
+        → Top menu: <strong>Register</strong> → <strong>+ Register Batch</strong>
+    </li>
+</ol>
+
+<h2 id="accounts">3. Accounts & Permissions</h2>
+<table>
+    <thead>
+        <tr>
+            <th>Role</th>
+            <th>Can register base cell</th>
+            <th>Can register accession</th>
+            <th>Can register batch</th>
+            <th>Can manage provenance</th>
+            <th>Can manage tanks</th>
+            <th>Can order</th>
+            <th>Can approve orders</th>
+            <th>Can register/move vials</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Regular User (Read-only) </td>
+            <td>✗</td>
+            <td>✗</td>
+            <td>✗</td>
+            <td>✗</td>
+            <td>✗</td>
+            <td>✓</td>
+            <td>✗</td>
+            <td>✗</td>
+        </tr>
+        <tr>
+            <td>Cell Line Manager</td>
+            <td>✓</td>
+            <td>✗</td>
+            <td>✗</td>
+            <td>✗</td>
+            <td>✗</td>
+            <td>✓</td>
+            <td>✗</td>
+            <td>✗</td>
+        </tr>
+        <tr>
+            <td>Accession Manager</td>
+            <td>✗</td>
+            <td>✓</td>
+            <td>✗</td>
+            <td>✗</td>
+            <td>✗</td>
+            <td>✓</td>
+            <td>✗</td>
+            <td>✗</td>
+        </tr>
+        <tr>
+            <td>Batch Manager</td>
+            <td>✗</td>
+            <td>✗</td>
+            <td>✓</td>
+            <td>✗</td>
+            <td>✗</td>
+            <td>✓</td>
+            <td>✗</td>
+            <td>✓¹ </td>
+        </tr>
+        <tr>
+            <td>Provenance Manager</td>
+            <td>✗</td>
+            <td>✗</td>
+            <td>✗</td>
+            <td>✓</td>
+            <td>✗</td>
+            <td>✓</td>
+            <td>✗</td>
+            <td>✗</td>
+        </tr>
+        <tr>
+            <td>Inventory Manager</td>
+            <td>✗</td>
+            <td>✗</td>
+            <td>✗</td>
+            <td>✗</td>
+            <td>✓</td>
+            <td>✓</td>
+            <td>✓</td>
+            <td>✗</td>
+        </tr>
+        <tr>
+            <td>Administrator</td>
+            <td>✓</td>
+            <td>✓</td>
+            <td>✓</td>
+            <td>✓</td>
+            <td>✓</td>
+            <td>✓</td>
+            <td>✓</td>
+            <td>✓</td>
+        </tr>
+    </tbody>
+</table>
+<p>¹ Users can only create/move vials in the LN2 Tanks that belong to their group/lab</p>
+
+<h2 id="modules">4. Main Modules Overview</h2>
+<table>
+    <thead>
+        <tr>
+            <th>Menu Item</th>
+            <th>Purpose</th>
+            <th>Who uses most often</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Search</td>
+            <td>Search cell lines, accessions and batches</td>
+            <td>Everyone</td>
+        </tr>
+        <tr>
+            <td>View</td>
+            <td>Quick get records for cell lines, accessions and batches by the ID</td>
+            <td>Everyone</td>
+        </tr>
+        <tr>
+            <td>Register</td>
+            <td>Register new cell line, accession and batch</td>
+            <td>Respective managers</td>
+        </tr>
+        <tr>
+            <td>Manage</td>
+            <td>Manage users, roles, and dictionary</td>
+            <td>Administrator</td>
+        </tr>
+        <tr>
+            <td>Inventory</td>
+            <td>Manage LN2 tank/vials</td>
+            <td>Lab personnel + Curators</td>
+        </tr>
+        <tr>
+            <td>Settings</td>
+            <td>Customize the display of search results</td>
+            <td>everyone</td>
+        </tr>
+        <tr>
+            <td>Dashboard</td>
+            <td>Pre-defined lists of database status</td>
+            <td>Managers</td>
+        </tr>
+    </tbody>
+</table>
+
+<h2 id="registration">5. Cell Line/Accession and Batch Registration</h2>
+<p><strong>Path:</strong> Register → + Cell/Accession/Batch</p>
+<p>To make the process simiple, most fields are optional, but encourage to fill all fields up. ★ donote the required fields</p>
+<ul>
+    <li><strong>Cell Line Registration</strong>
+        <ul>
+            <li>Cell Line Name ★</li>
+            <li>Disease</li>
+            <li>Source Tissue</li>
+            <li>Source Type</li>
+            <li>Source Species</li>
+            <li>Cellosaurus</li>
+            <li>Reference Source</li>
+            <li>Comment</li>
+        </ul>
+    </li>
+    <li><strong>Accession</strong>
+        <ul>
+            <li>Cell ID</li>
+            </li>Accession Name</li>
+            <li>Passage #</li>
+            <li>ELN</li>
+            <li>Date Received</li>
+            <li>Discard Date</li>
+            <li>Cell Line Source</li>
+            </li>Source Catalog #</li>
+            <li>Engineer Source</li>
+            <li>Engineer Method</li>
+            <li>Reporter</li>
+            <li>Tag</li>
+            <li>Pool Name</li>
+            <li>Clone Name</li>
+            <li>Contact Person</li>
+            <li>Status</li>
+            <li>Comments</li>
+        </ul>
+        In addition, you can add gene and gene modification information for the accession.
+        Once the accession is created, you need set up the<strong> biosafty form.</strong>
+        <ul>
+            <li>Accession ID</li>
+            <li>Biosafety level</li>
+            <li>Genetically modified</li>
+            <li>Expiration Date</li>
+            <li>GenTG level</li>
+            <li>GenTG #</li>
+            <li>Contact Person</li>
+            <li>Risk Assessment</li>
+            <li>Comments</li>
+        </ul>
+        you can also upload the related documents for the biosafety form.
+    </li>
+    <li><strong>Batch Registration</strong>
+        <ul>
+            <li>Name</li>
+            <li>Alt. ID</li>
+            <li>Accession ID</li>
+            <li>Passage Number</li>
+            <li>Parent Batch</li>
+            <li>Batch Created on</li>
+            <li>ELN</li>
+            <li>Culture Type</li>
+            <li>Growth Medium</li>
+            <li>Growth medium suppl.</li>
+            <li>Freezing medium</li>
+            <li>Culture Protocol</li>
+            <li>Dissociation solution</li>
+            <li>Contact Person</li>
+            <li>Material State</li>
+            <li>Cell per vial</li>
+            <li>Cell per ml</li>
+            <li>Batch Comments</li>
+        </ul>
+        Once the batch is created, you can add assay results for the batch, such as mycoplasma test. :
+        <ul>
+            <li>Assay Name</li>
+            <li>Pass?</li>
+            <li>ELN</li>
+            <li>Exp Date</li>
+            <li>Control</li>
+            <li>Op</li>
+            <li>Result</li>
+            <li>Comment</li>
+            <li>Result Unit</li>
+        </ul>
+        documents can also be uploaded for the batch.
+    </li>
+</ul>
+<p>After creation you will get permanent <strong>CLDB-ID</strong> (e.g. CLDB-2026-00457)</p>
+
+<h2 id="accession">6. LN2 Tank Management Management</h2>
+<OL>
+    <LI>Create a new LN2 Tank</LI>
+    Menu Inventory → Create new Freezer/Tank 
+    Which is the three steps:
+    <OL>
+        <li>Enter tank name and Tank capacity (# Racks in the tank)</li>
+        <li>Define Rack capacity (# boxes per rack)</li>
+        <li>Define Box capacity (# rows and # columns per box)</li>
+        The system will automatically generate the tank layout based on your input.
+    </OL>   
+    <LI>Manage existing LN2 Tanks</LI>
+    Menu Inventory → Manage Freezer/Tanks → Select the tank you want to manage
+    <OL>
+        <LI>At tank level, you can change Tank name and assign Tank to a group by using the button next to the Tank</LI>
+        <LI>At rack level, you can change Rack name, assign Rack to a group and assign a barcode by using the Kebab menu</LI>
+        <LI>By click the Rack to expand, you can see boxes in the Rack. At box level, you can change Box name,
+            assign a barcode, and view box detail by using the context menu (right click)</LI>
+    </OL>
+</OL>
+<h2 id="inventory">7. Manage Boxes and Vials</h2>
+Menu Inventory → Manage Cell Inventory → Select the tank, Rack and then the box you want to manage
+The layout of the box will be displayed. You can use context menu (right click on each position) to see the vial detail or 
+perform actions, such as assign barcode, store cell batch, check in/out depending on the vial status.
+
+You can also use the button in the Cell batch detail page to order as well.
+<strong>Color coding:</strong>
+<ul>
+    <li>White = available</li>
+    <li>Green = Selected</li>
+    <li>Other colors = different cell line batches</li>
+</ul>
+
+<h2 id="search">8. Search System</h2>
+<p>The search functionality is one of the most frequently used features. </p>
+Menu Search → Batch / Accession / Cell
+You can enter keywords in the search bar to find cell lines, accessions or batches. You can also click the + sign to add more searching fields to build complex queries.
+<p><strong>Searchable fields for Batch include:</strong></p>
+<ul>
+    <li>Cell Line Name</li>
+    <li>Accession Name</li>
+    <li>Batch Name</li>
+    <li>Source Tissue</li>
+    <li>Disease</li>
+    <li>Passage Number</li>
+    <li>Status (active, contaminated, discarded)</li>
+</ul>
+
+
+<h2 id="reporting">9. Reporting & Analytics</h2>
+<p><strong>Path:</strong> Dashboard
+<h3>Two reports are available:</h3>
+<ul>
+    <li><strong>Inventory Summary</strong> – shows current statistics of the database</li>
+    <li><strong>Biosafety</strong> – expired or near expiration of biosafety accessments</li>
+</ul>
+
+
+<h2 id="ordering">10. Ordering</h2>
+To order cell batches, you need search the Cell batch first.
+Once you find the batch you want to order, click the Kebab menu (three dots), if there is available vials, you will see the "Order Cell" option.
+Click the "Order Cell" will open the order form, you can select the number of vials you want to order, pickup date, and comments. Also please fill
+out the intended use of the cell line, such as drug screening, Toxicity screening, etc.
+
+<h2 id="quick-reference">11. Common Operations Quick Reference</h2>
+<table>
+    <thead>
+        <tr>
+            <th>What I want to do</th>
+            <th>Fastest path</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Find if we have particular cell line</td>
+            <td>Menu Search → Cell</td>
+        </tr>
+        <tr>
+            <td>See all available vials of one cell line</td>
+            <td>In searching batch interface, there is column called "Vials"</td>
+        </tr>
+        <tr>
+            <td>Register new batch</td>
+            <td>Register → Batch</td>
+        </tr>
+        <tr>
+            <td>Put newly frozen vials into tank</td>
+            <td>Use the Kebab menu in the searching batch page or the button in the batch detail page</td>
+        </tr>
+        <tr>
+            <td>See who ordered what last 6 months</td>
+            <td>Manage → Order</td>
+        </tr>
+    </tbody>
+</table>
+
+<h2 id="updated-quick-reference">Updated Quick Reference – Search & Reporting</h2>
+<table>
+    <thead>
+        <tr>
+            <th>What I want to do</th>
+            <th>Fastest path</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Find all low-passage cell batches</td>
+            <td>In batch searching page, Click the + sign to add filter, then use the filter "Passage" and set it to ≤12 for example.</td>
+        </tr>
+        <!--tr>
+            <td>Generate CoA for sharing with collaborator</td>
+            <td>Batch page → Export → Certificate of Analysis</td>
+        </tr-->
+        <tr>
+            <td>Check if any of our lines have not been tested for Myco in &gt;1 year</td>
+            <td>Go to batch page, click "QC Assay" and open the assay records.</td>
+        </tr>
+        <tr>
+            <td>See which tanks are almost full</td>
+            <td>Dashboard → Tank Usage Report</td>
+        </tr>
+        <!--tr>
+            <td>Get monthly usage statistics for billing</td>
+            <td>Reports → Usage History (select date range)</td>
+        </tr>
+        <tr>
+            <td>Find all contaminated/discarded batches</td>
+            <td>Search: <code>status:contaminated OR status:discarded</code></td>
+        </tr-->
+    </tbody>
+</table>
+
+<h2 id="faq">12. Frequently Asked Questions (FAQ)</h2>
+<dl>
+    <dt>Q: I cannot find my cell line in the search!</dt>
+    <dd>→ Try alternative names, catalogue number, or just the cell type + species</dd>
+    <dt>Q: Why is the vial I reserved still shown as green?</dt>
+    <dd>→ Reservation becomes active only after order is <strong>Approved</strong></dd>
+    <dt>Q: Can I order vials from another lab?</dt>
+    <dd>→ Yes. </dd>
+    <dt>Q: Where do discarded vials go?</dt>
+    <dd>→ They are removed from the system to leave the space in the boxes.</dd>
+    </dl>
+
+<h2 id="tips">13. Tips & Best Practices</h2>
+<ul>
+    <li>Always fill <strong>passage number at freeze</strong> – very important for reproducibility</li>
+    <!--li>Attach <strong>STR profile pdf</strong> when possible – helps future users</li-->
+    <li>Use <strong>consistent naming</strong> for batches (many labs use YYMMDD-labInitials-passage)</li>
+    <li>Regularly <strong>clean up</strong> old, dead or contaminated batches (mark as discarded)</li>
+    <li>Use <strong>comments field</strong> generously – future you will be thankful</li>
+</ul>
+
+<p>This updated documentation now includes comprehensive information about <strong>search capabilities</strong> and the <strong>reporting system</strong>.</p>
+<p>Happy searching and analyzing!<br>
+If you discover useful search patterns – share them with your lab colleagues or system administrator. Many facilities add the best patterns as saved quick-filters for everyone.</p>
+<p>Last updated: January 12, 2026</p>
+
+</body>
+</html>
