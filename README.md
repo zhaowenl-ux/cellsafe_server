@@ -1,1 +1,1 @@
-# cellsafe_server
+# Backend Server for CellSafe Application
